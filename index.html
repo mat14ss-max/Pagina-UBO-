@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Biblioteca UBO</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container header-content">
+        <h1>Biblioteca UBO</h1>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="mostrarInicio()">Inicio</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- INICIO -->
+<div id="inicio">
+
+    <section class="banner">
+        <div class="banner-text">
+            <h2>Bienvenido a tu espacio de aprendizaje</h2>
+            <p>Recursos, estudio y apoyo académico en un solo lugar</p>
+        </div>
+    </section>
+
+    <section class="presentacion container">
+        <h2>Sobre la Biblioteca</h2>
+        <p>
+            La Biblioteca de la Universidad Bernardo O’Higgins ofrece acceso a recursos académicos, espacios de estudio y apoyo a la investigación para toda la comunidad universitaria.
+        </p>
+    </section>
+
+    <!-- TARJETAS -->
+    <section class="cards container">
+
+        <div class="card" onclick="mostrarSeccion('catalogo')">
+            <img src="catalogo.png" alt="Catálogo" />
+            <h3>Catálogo Digital</h3>
+            <p>Accede a libros y recursos digitales desde cualquier lugar.</p>
+        </div>
+
+        <div class="card" onclick="mostrarSeccion('estudio')">
+            <img src="estudio.png" alt="Estudio" />
+            <h3>Espacios de Estudio</h3>
+            <p>Ambientes cómodos para estudio individual y grupal.</p>
+        </div>
+
+        <div class="card" onclick="mostrarSeccion('apoyo')">
+            <img src="apoyo.png" alt="Apoyo" />
+            <h3>Apoyo Académico</h3>
+            <p>Orientación en investigación y uso de recursos.</p>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- SECCIÓN CATÁLOGO -->
+<div id="catalogo" class="vista">
+    <button class="volver" onclick="mostrarInicio()">⬅ Volver al inicio</button>
+    <div class="container">
+        <h2>Catálogo Digital</h2>
+        <p>xxxxx</p>
+    </div>
+</div>
+
+<!-- SECCIÓN ESTUDIO -->
+<div id="estudio" class="vista">
+    <button class="volver" onclick="mostrarInicio()">⬅ Volver al inicio</button>
+    <div class="container">
+        <h2>Espacios de Estudio</h2>
+        <p>xxxxx</p>
+    </div>
+</div>
+
+<!-- SECCIÓN APOYO -->
+<div id="apoyo" class="vista">
+    <button class="volver" onclick="mostrarInicio()">⬅ Volver al inicio</button>
+    <div class="container">
+        <h2>Apoyo Académico</h2>
+        <p>xxxxx</p>
+    </div>
+</div>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto">
+    <div class="container">
+        <h2>Contacto</h2>
+        <p>Dirección: xxxxx</p>
+        <p>Teléfono: xxxxx</p>
+        <p>Email: xxxxx</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Biblioteca Universidad Bernardo O’Higgins</p>
+    <p>Santiago, Chile</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+function mostrarSeccion(id) {
+    document.getElementById('inicio').style.display = 'none';
+    document.querySelectorAll('.vista').forEach(sec => {
+        sec.classList.remove('active');
+        sec.style.display = 'none';
+    });
+    const section = document.getElementById(id);
+    section.style.display = 'flex';
+    section.classList.add('active');
+    window.scrollTo(0,0);
+}
+
+function mostrarInicio() {
+    document.getElementById('inicio').style.display = 'block';
+    document.querySelectorAll('.vista').forEach(sec => {
+        sec.classList.remove('active');
+        sec.style.display = 'none';
+    });
+    window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>

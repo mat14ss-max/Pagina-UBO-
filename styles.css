@@ -1,0 +1,249 @@
+/* FUENTE PRO */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BASE */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+/* CONTENEDOR */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HEADER */
+header {
+    background: rgba(0, 51, 102, 0.95);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* NAV */
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* underline animado */
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #66b2ff;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* BANNER */
+.banner {
+    background: url('banner.png') center/cover no-repeat;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,51,102,0.7), rgba(0,0,0,0.6));
+}
+
+.banner-text {
+    position: relative;
+    text-align: center;
+    color: white;
+    z-index: 1;
+    animation: fadeSlide 1s ease;
+}
+
+.banner h2 {
+    font-size: 42px;
+    font-weight: 600;
+}
+
+/* PRESENTACIÓN */
+.presentacion {
+    text-align: center;
+    padding: 70px 0;
+}
+
+/* TARJETAS PRO */
+.cards {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 80px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    flex: 1;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+/* overlay al hover */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 51, 102, 0.4);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.03);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #003366;
+    margin: 15px;
+}
+
+.card p {
+    padding: 0 15px 25px;
+}
+
+/* BOTÓN PRO */
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #3399ff, #0055cc);
+    border-radius: 8px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* VISTAS PRO (TRANSICIÓN APP) */
+.vista {
+    position: fixed;
+    inset: 0;
+    background: #f1f5f9;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    z-index: 2000;
+    animation: fadeSlide 0.5s ease;
+}
+
+.vista.active {
+    display: flex;
+}
+
+/* BOTÓN VOLVER */
+.volver {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #003366;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+}
+
+/* CONTACTO */
+.contacto {
+    background: #eaf2fb;
+    padding: 70px 0;
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    background: #001f3f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* ANIMACIONES PRO */
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .cards {
+        flex-direction: column;
+    }
+
+    .banner h2 {
+        font-size: 28px;
+    }
+}
